@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Choti ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: black;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
+
+.stars {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(white 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: blink 2s infinite alternate;
+  z-index: 0;
+}
+
+@keyframes blink {
+  from { opacity: 0.8; }
+  to { opacity: 1; }
+}
+
+.container {
+  position: relative;
+  top: 25%;
+  z-index: 2;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 24px;
+  color: pink;
+  text-shadow: 0 0 20px pink;
+}
+
+button {
+  padding: 12px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.yes {
+  background: pink;
+  color: black;
+}
+
+.no {
+  background: gray;
+  color: white;
+  position: absolute;
+}
+
+.heart {
+  position: fixed;
+  bottom: -10px;
+  color: pink;
+  font-size: 20px;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+<h1 id="text"></h1>
+
+<button class="yes" onclick="yesClicked()">Yes 💖</button>
+<button class="no" id="noBtn">No 😒</button>
+</div>
+
+<!-- Background Music (Perfect - Ed Sheeran) -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/2Vv-BfVoq4g?autoplay=1&loop=1&playlist=2Vv-BfVoq4g"
+frameborder="0"
+allow="autoplay">
+</iframe>
+
+<script>
+const message = "Choti... you are my peace, my favorite notification, my forever. I found love when I found you. Will you stay with me always? ❤️";
+let i = 0;
+
+function typeWriter() {
+  if (i < message.length) {
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeWriter, 50);
+  }
+}
+
+typeWriter();
+
+function yesClicked() {
+  document.body.innerHTML = "<h1 style='color:pink;text-align:center;margin-top:40%;'>I LOVE YOU CHOTI FOREVER ❤️✨</h1>";
+}
+
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", function() {
+  noBtn.style.left = Math.random() * window.innerWidth + "px";
+  noBtn.style.top = Math.random() * window.innerHeight + "px";
+});
+
+// Floating hearts
+setInterval(function() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+
+}, 500);
+</script>
+
+</body>
+</html>
